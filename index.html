@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVK YouTube Studio</title>
+<style>
+body{background:#101323;color:white;font-family:Arial;padding:20px}
+h1{color:#ff3939;text-align:center}
+.card{background:#222b42;padding:18px;border-radius:15px;margin:15px 0}
+input,textarea{width:95%;padding:12px;margin:8px 0;border:0;border-radius:8px}
+button{background:#ff3939;color:white;padding:12px;border:0;border-radius:8px;margin:5px}
+#output{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>▶ SVK STUDIO</h1>
+<p align="center">Your YouTube Creator Dashboard</p>
+
+<div class="card">
+<h2>🎬 Video Script Generator</h2>
+<input id="topic" placeholder="Enter video topic">
+<button onclick="generate()">Generate Script</button>
+<div id="output"></div>
+<button onclick="copyScript()">Copy Script</button>
+<button onclick="saveScript()">Save Script</button>
+</div>
+
+<div class="card">
+<h2>🔥 Video Title Generator</h2>
+<input id="titleTopic" placeholder="Enter video topic">
+<button onclick="makeTitle()">Generate Title</button>
+<div id="title"></div>
+</div>
+
+<div class="card">
+<h2>💡 Video Ideas</h2>
+<button onclick="ideas()">Generate Ideas</button>
+<div id="ideas"></div>
+</div>
+
+<div class="card">
+<h2>📺 YouTube Studio</h2>
+<button onclick="window.open('https://studio.youtube.com','_blank')">
+Open YouTube Studio
+</button>
+</div>
+
+<script>
+function generate(){
+let t=document.getElementById("topic").value.trim();
+if(!t)return alert("Enter a topic");
+document.getElementById("output").textContent=
+"HOOK:\nఆగండి! ఈ విషయం తెలిస్తే మీరు ఆశ్చర్యపోతారు!\n\n"+
+"INTRO:\nహాయ్ ఫ్రెండ్స్! Welcome to SVK Telugu Gamer!\n\n"+
+"MAIN SCRIPT:\nఈరోజు మనం "+t+" గురించి తెలుసుకోబోతున్నాం.\n"+
+"మరి అసలు విషయం ఏంటో ఇప్పుడు చూద్దాం!\n\n"+
+"ENDING:\nవీడియో నచ్చితే Like చేయండి, Subscribe చేయండి!";
+}
+function makeTitle(){
+let t=document.getElementById("titleTopic").value.trim();
+if(!t)return alert("Enter topic");
+document.getElementById("title").textContent=
+"😱 "+t+" | Telugu Shorts #SVKTeluguGamer";
+}
+function ideas(){
+document.getElementById("ideas").textContent=
+"1. Earth stops moving – What happens?\n"+
+"2. Sheru Bhai comedy story\n"+
+"3. Strange facts about space\n"+
+"4. One day without internet\n"+
+"5. Funny village comedy";
+}
+function copyScript(){
+let t=document.getElementById("output").textContent;
+if(t)navigator.clipboard.writeText(t).then(()=>alert("Copied!"));
+}
+function saveScript(){
+let t=document.getElementById("output").textContent;
+if(!t)return alert("Generate script first");
+let a=JSON.parse(localStorage.getItem("svk")||"[]");
+a.push(t);
+localStorage.setItem("svk",JSON.stringify(a));
+alert("Script saved!");
+}
+</script>
+</body>
+</html>
